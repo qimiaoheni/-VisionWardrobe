@@ -1,0 +1,222 @@
+/**
+ * Base CSS Styles for Multimodal Fashion Retrieval System
+ * 
+ * This file defines the core design system, color palette, and global styles
+ * for the multimodal fashion retrieval web application. It provides a consistent
+ * foundation for the Vue.js frontend with support for light/dark mode themes.
+ * 
+ * Color palette inspired by Vue.js theme: https://github.com/vuejs/theme
+ */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ========================================================================== */
+
+/**
+ * Color Palette Definitions
+ * 
+ * Defines the core color palette using CSS custom properties for maintainability
+ * and theming support. Colors are organized by semantic purpose.
+ */
+:root {
+  /* Neutral Colors - White Spectrum */
+  --color-white: #ffffff;
+  --color-white-soft: #f8f8f8;
+  --color-white-mute: #f2f2f2;
+
+  /* Neutral Colors - Black Spectrum */
+  --color-black: #181818;
+  --color-black-soft: #222222;
+  --color-black-mute: #282828;
+
+  /* Brand Colors */
+  --color-indigo: #2c3e50;
+
+  /* Divider Colors - Light Theme */
+  --color-divider-light-1: rgba(60, 60, 60, 0.29);
+  --color-divider-light-2: rgba(60, 60, 60, 0.12);
+
+  /* Divider Colors - Dark Theme */
+  --color-divider-dark-1: rgba(84, 84, 84, 0.65);
+  --color-divider-dark-2: rgba(84, 84, 84, 0.48);
+
+  /* Text Colors - Light Theme */
+  --color-text-light-1: var(--color-indigo);
+  --color-text-light-2: rgba(60, 60, 60, 0.66);
+
+  /* Text Colors - Dark Theme */
+  --color-text-dark-1: var(--color-white);
+  --color-text-dark-2: rgba(235, 235, 235, 0.64);
+}
+
+/* ==========================================================================
+   SEMANTIC COLOR VARIABLES (THEME TOKENS)
+   ========================================================================== */
+
+/**
+ * Semantic Color Mapping
+ * 
+ * Maps the base color palette to semantic roles for consistent theming.
+ * This abstraction allows easy theme switching and maintenance.
+ */
+:root {
+  /* Background Colors - Light Theme */
+  --color-background: var(--color-white);
+  --color-background-soft: var(--color-white-soft);
+  --color-background-mute: var(--color-white-mute);
+
+  /* Border Colors - Light Theme */
+  --color-border: var(--color-divider-light-2);
+  --color-border-hover: var(--color-divider-light-1);
+
+  /* Typography Colors - Light Theme */
+  --color-heading: var(--color-text-light-1);
+  --color-text: var(--color-text-light-1);
+
+  /* Layout Spacing */
+  --section-gap: 160px;
+}
+
+/* ==========================================================================
+   DARK THEME OVERRIDES
+   ========================================================================== */
+
+/**
+ * Dark Mode Support
+ * 
+ * Automatically switches to dark theme when user's system preference is set to dark mode.
+ * Uses CSS media query for seamless theme switching.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Background Colors - Dark Theme */
+    --color-background: var(--color-black);
+    --color-background-soft: var(--color-black-soft);
+    --color-background-mute: var(--color-black-mute);
+
+    /* Border Colors - Dark Theme */
+    --color-border: var(--color-divider-dark-2);
+    --color-border-hover: var(--color-divider-dark-1);
+
+    /* Typography Colors - Dark Theme */
+    --color-heading: var(--color-text-dark-1);
+    --color-text: var(--color-text-dark-2);
+  }
+}
+
+/* ==========================================================================
+   CSS RESET AND GLOBAL STYLES
+   ========================================================================== */
+
+/**
+ * CSS Reset
+ * 
+ * Normalizes default browser styles for consistent cross-browser rendering.
+ * Uses modern box-sizing and removes default margins.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+/**
+ * Global Body Styles
+ * 
+ * Defines base typography, colors, and layout for the entire application.
+ * Includes smooth transitions for theme switching and optimized font rendering.
+ */
+body {
+  /* Layout Properties */
+  min-height: 100vh;
+  
+  /* Color Properties */
+  color: var(--color-text);
+  background: var(--color-background);
+  
+  /* Transition Effects */
+  transition:
+    color 0.5s,
+    background-color 0.5s;
+  
+  /* Typography Properties */
+  line-height: 1.6;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  font-size: 15px;
+  
+  /* Font Rendering Optimizations */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ========================================================================== */
+
+/**
+ * Reduced Motion Support
+ * 
+ * Respects user's motion preferences for users with vestibular disorders
+ * or those who prefer reduced animations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * High Contrast Mode Support
+ * 
+ * Enhances visibility for users with visual impairments who use high contrast modes.
+ */
+@media (prefers-contrast: high) {
+  :root {
+    --color-divider-light-1: rgba(0, 0, 0, 0.8);
+    --color-divider-light-2: rgba(0, 0, 0, 0.9);
+    --color-divider-dark-1: rgba(255, 255, 255, 0.9);
+    --color-divider-dark-2: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE TYPE SCALE
+   ========================================================================== */
+
+/**
+ * Fluid Typography
+ * 
+ * Implements responsive font sizing for better readability across devices.
+ * Uses clamp() for fluid scaling between minimum and maximum values.
+ */
+@media (min-width: 768px) {
+  body {
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    font-size: clamp(16px, 1.2vw, 20px);
+  }
+}
